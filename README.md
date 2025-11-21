@@ -24,7 +24,7 @@ Antes de começar, você precisará ter instalado em sua máquina:
 
 Abra seu terminal (Prompt de Comando, PowerShell ou Terminal Linux) e execute:
 
-git clone \[https://github.com/SEU\_USUARIO/shadowrun-server.git\](https://github.com/SEU\_USUARIO/shadowrun-server.git)  
+git clone \[https://github.com/sanvit0/Servidor-de-Fichas-Shadowrun-5e.git\](https://github.com/sanvit0/Servidor-de-Fichas-Shadowrun-5e.git)  
 cd shadowrun-server
 
 *Se você baixou o arquivo ZIP, extraia-o e abra o terminal dentro da pasta extraída.*
@@ -135,25 +135,7 @@ Para que o servidor inicie automaticamente com o sistema e reinicie se cair:
    sudo systemctl enable shadowrun-server  
    sudo systemctl start shadowrun-server
 
-##  **Estrutura do Repositório (O que enviar para o GitHub)**
 
-**NUNCA envie o arquivo shadowrun.db ou a pasta node\_modules para o GitHub.** O banco contém senhas e dados dos seus jogadores.
-
-Crie um arquivo .gitignore na raiz do projeto com o seguinte conteúdo:
-
-node\_modules/  
-shadowrun.db  
-.env  
-.DS\_Store
-
-**Arquivos essenciais para enviar:**
-
-* server.js  
-* database.js  
-* package.json  
-* package-lock.json  
-* public/ (pasta com html, css, js)  
-* README.md
 
 ##  **Licença**
 
