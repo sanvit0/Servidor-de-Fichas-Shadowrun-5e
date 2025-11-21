@@ -135,7 +135,25 @@ Para que o servidor inicie automaticamente com o sistema e reinicie se cair:
    sudo systemctl enable shadowrun-server  
    sudo systemctl start shadowrun-server
 
+##  **Estrutura do Repositório (O que enviar para o GitHub)**
 
+**NUNCA envie o arquivo shadowrun.db ou a pasta node\_modules para o GitHub.** O banco contém senhas e dados dos seus jogadores.
+
+Crie um arquivo .gitignore na raiz do projeto com o seguinte conteúdo:
+
+node\_modules/  
+shadowrun.db  
+.env  
+.DS\_Store
+
+**Arquivos essenciais para enviar:**
+
+* server.js  
+* database.js  
+* package.json  
+* package-lock.json  
+* public/ (pasta com html, css, js)  
+* README.md
 
 ##  **Licença**
 

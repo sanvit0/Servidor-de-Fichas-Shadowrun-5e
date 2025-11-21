@@ -1,0 +1,21 @@
+{
+  "name": "shadowrun-server",
+  "version": "1.0.0",
+  "description": "Servidor de Fichas de Shadowrun 5e",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "initdb": "node database.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "sqlite3": "^5.1.7"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "author": "",
+  "license": "ISC"
+}

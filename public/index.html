@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Fichas Shadowrun</title>
+    <style>
+        body {
+            font-family: "Segoe UI", "Roboto", Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background-color: #2a2a2a;
+            border: 1px solid #555;
+            border-radius: 8px;
+            padding: 30px;
+            width: 300px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        .login-container h1 {
+            color: #E60000;
+            text-align: center;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #aaa;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            background-color: #1f1f1f;
+            border: 1px solid #555;
+            color: #e0e0e0;
+            border-radius: 4px;
+            box-sizing: border-box; /* Importante */
+        }
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+        }
+        button {
+            background-color: #E60000;
+            color: #ffffff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #c00000;
+        }
+        button#registerBtn {
+            background-color: #555;
+        }
+        button#registerBtn:hover {
+            background-color: #777;
+        }
+        #message {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>Fichas SR5</h1>
+        <div class="form-group">
+            <label for="username">Usuário</label>
+            <input type="text" id="username" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Senha</label>
+            <input type="password" id="password" required>
+        </div>
+        <div class="button-group">
+            <button id="loginBtn">Login</button>
+            <button id="registerBtn">Registrar</button>
+        </div>
+        <p id="message"></p>
+    </div>
+
+    <script>
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const usernameEl = document.getElementById('username');
+        const passwordEl = document.getElementById('password');
+        const messageEl = document.getElementById('message');
+
+        loginBtn.addEventListener('click', async () => {
+            const username = usernameEl.value;
+            const password = passwordEl.value;
+            
+            const response = await fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await response.json();
+            messageEl.textContent = data.message;
+            
+            if (response.ok) {
+                messageEl.style.color = 'lime';
+                // Redireciona para a ficha
+                window.location.href = '/ficha.html';
+            } else {
+                messageEl.style.color = 'red';
+            }
+        });
+
+        registerBtn.addEventListener('click', async () => {
+            const username = usernameEl.value;
+            const password = passwordEl.value;
+            
+            const response = await fetch('/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await response.json();
+            messageEl.textContent = data.message;
+
+            if (response.ok) {
+                messageEl.style.color = 'lime';
+            } else {
+                messageEl.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>
